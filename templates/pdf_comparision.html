@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html>
+   <head>
+	  <meta charset="utf-8" />
+	  <meta name="viewport" content="width=device-width, initial-scale=1">
+	  <link rel=stylesheet href=https://d33wubrfki0l68.cloudfront.net/css/fe878d666be01ac2423b455cd7593a04578c462a/css/styles.css>
+	  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+	  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.0.943/pdf.min.js"></script>
+	  <script src="http://ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.min.js"></script>
+	  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.1.1/jquery.min.js"></script>
+	  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+	  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+	  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+	  <link href="http://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap.min.css" rel="stylesheet" />
+	  <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
+	  <script src="http://netdna.bootstrapcdn.com/bootstrap/3.0.0/js/bootstrap.min.js"></script>
+	  <style>
+		 .spinner {
+		 position: fixed;
+		 top: 50%;
+		 left: 50%;
+		 margin-left: -50px;
+		 margin-top: -50px;
+		 text-align: center;
+		 z-index: 1234;
+		 overflow: auto;
+		 width: 100px;
+		 height: 102px;
+		 }
+		 .timer {
+		 position: fixed;
+		 top: 60%;
+		 left: 50%;
+		 margin-left: -50px;
+		 margin-top: -50px;
+		 text-align: center;
+		 z-index: 1234;
+		 width: 100px;
+		 height: 102px;
+		 }
+		 .buttonload {
+		 border: none;
+		 color: black;
+		 padding: 12px 24px;
+		 font-size: 25px;
+		 position: absolute;
+		 top: 40%;
+		 left: 50%;
+		 margin-left: -50px;
+		 margin-top: -50px;
+		 text-align: center;
+		 z-index: 1234;
+		 opacity: 1;
+		 }
+		 .buttonload_res {
+		 border: none;
+		 color: black;
+		 padding: 12px 24px;
+		 font-size: 25px;
+		 position: absolute;
+		 top: 55%;
+		 left: 45%;
+		 margin-left: -50px;
+		 margin-top: -50px;
+		 text-align: center;
+		 z-index: 1234;
+		 opacity: 0.5;
+		 }
+		 .closebtn {
+		 margin-left: 15px;
+		 color: black;
+		 font-weight: bold;
+		 float: right;
+		 font-size: 22px;
+		 line-height: 20px;
+		 cursor: pointer;
+		 transition: 0.3s;
+		 }
+		 .closebtn:hover {
+		 color: black;
+		 }
+		 .fa {
+		 margin-left: -12px;
+		 margin-right: 8px;
+		 }
+		 .d_btn {
+		 background-color: #555555;
+		 }
+		 ul {
+		 list-style-type: none;
+		 margin: 0;
+		 padding: 0;
+		 overflow: hidden;
+		 background-color: #333;
+		 font-size: 15px;
+		 }
+		 li {
+		 float: left;
+		 }
+		 li a {
+		 display: block;
+		 color: white;
+		 text-align: center;
+		 padding: 14px 16px;
+		 text-decoration: none;
+		 }
+		 li a:hover:not(.active) {
+		 /* background-color: #111;*/
+		 text-decoration: none;
+		 }
+		 .active {
+		 color: red;
+		 }
+		 #current_page1 {
+		 width: 3em;
+		 }
+		 #current_page2 {
+		 border: none;
+		 border-color: transparent;
+		 width: 2em;
+		 }
+		 #image-diff {
+		 width: 100%;
+		 height: 100%;
+		 border: 3px dashed #ccc;
+		 border-radius: 3px;
+		 min-height: 550px;
+		 min-width: 700px;
+		 position: relative;
+		 }
+		 #img_display {
+		 width: 100%;
+		 height: 100%;
+		 }
+		 #btns_display {
+		 position: relative;
+		 padding-bottom: 8px;
+		 bottom: 0;
+		 right: 0;
+		 width: 100%;
+		 }
+		 #canvas_container2 {
+		 opacity: 1;
+		 }
+		 thead {
+		 background-color: rgb(177, 177, 175);
+		 }
+		 th,
+		 td {
+		 text-align: center;
+		 background-color: whitesmoke;
+		 }
+		 #accepted {
+		 visibility: hidden;
+		 width: 250px;
+		 height: 50px;
+		 margin-left: -125px;
+		 background-color: #333;
+		 color: #fff;
+		 text-align: center;
+		 border-radius: 2px;
+		 padding: 16px;
+		 position: fixed;
+		 z-index: 1;
+		 left: 50%;
+		 top: 50%;
+		 font-size: 17px;
+		 }
+		 #rejected {
+		 visibility: hidden;
+		 width: 250px;
+		 height: 50px;
+		 margin-left: -125px;
+		 background-color: #333;
+		 color: #fff;
+		 text-align: center;
+		 border-radius: 2px;
+		 padding: 16px;
+		 position: fixed;
+		 z-index: 1;
+		 left: 50%;
+		 top: 50%;
+		 font-size: 17px;
+		 }
+		 #alreadyChanged {
+		 visibility: hidden;
+		 width: 250px;
+		 height: 50px;
+		 margin-left: -125px;
+		 background-color: #333;
+		 color: #fff;
+		 text-align: center;
+		 border-radius: 2px;
+		 padding: 16px;
+		 position: fixed;
+		 z-index: 1;
+		 left: 50%;
+		 top: 50%;
+		 font-size: 17px;
+		 }
+		 #accepted.show {
+		 visibility: visible;
+		 -webkit-animation: fadein 0.5s, fadeout 0.5s 2.5s;
+		 animation: fadein 0.5s, fadeout 0.5s 2.5s;
+		 }
+		 #rejected.show {
+		 visibility: visible;
+		 -webkit-animation: fadein 0.5s, fadeout 0.5s 2.5s;
+		 animation: fadein 0.5s, fadeout 0.5s 2.5s;
+		 }
+		 #alreadyChanged.show {
+		 visibility: visible;
+		 -webkit-animation: fadein 0.5s, fadeout 0.5s 2.5s;
+		 animation: fadein 0.5s, fadeout 0.5s 2.5s;
+		 }
+		 @-webkit-keyframes fadein {
+		 from {
+		 bottom: 0;
+		 opacity: 0;
+		 }
+		 to {
+		 bottom: 30px;
+		 opacity: 1;
+		 }
+		 }
+		 @keyframes fadein {
+		 from {
+		 bottom: 0;
+		 opacity: 0;
+		 }
+		 to {
+		 bottom: 30px;
+		 opacity: 1;
+		 }
+		 }
+		 @-webkit-keyframes fadeout {
+		 from {
+		 bottom: 30px;
+		 opacity: 1;
+		 }
+		 to {
+		 bottom: 0;
+		 opacity: 0;
+		 }
+		 }
+		 @keyframes fadeout {
+		 from {
+		 bottom: 30px;
+		 opacity: 1;
+		 }
+		 to {
+		 bottom: 0;
+		 opacity: 0;
+		 }
+		 }
+	  </style>
+	  <script>
+		 var myState = {
+			 pdf1: null,
+			 pdf2: null,
+			 currentPage1: 1,
+			 currentPage2: 1,
+			 zoom1: 0.5,
+			 zoom2: 0.5,
+			 count: 0
+		 }
+		 var loadFile1 = function(event) 
+{			 var form_data = new FormData(document.getElementById("upload-file"));
+			 var pdf_file1 = URL.createObjectURL(event.target.files[0]);
+			 pdfjsLib.getDocument(pdf_file1).then((pdf1) => {
+				 myState.count = pdf1.numPages;
+				 $("#current_page1").val(parseInt('1'));
+				 document.getElementById("first_numpages").innerHTML = pdf1.numPages;
+				 document.getElementById("num_of_pages").value = myState.count;
+				 myState.pdf1 = pdf1;
+				 render1(myState.currentPage1);
+			 });
+		 }
+		 var loadFile2 = function(event) {
+			 var form_data = new FormData(document.getElementById("upload-file"));
+			 var pdf_file2 = URL.createObjectURL(event.target.files[0]);
+			 pdfjsLib.getDocument(pdf_file2).then((pdf2) => {
+				 myState.count = pdf2.numPages;
+				 document.getElementById('current_page2').innerHTML = "1";
+				 document.getElementById("second_numpages").innerHTML = pdf2.numPages;
+				 myState.pdf2 = pdf2;
+		 
+				 $("#go_previous").on('click', function(e) {
+					 e.preventDefault();
+					 if(myState.pdf2 == null || myState.currentPage1 == 1) return;
+					 myState.currentPage1 -= 1;
+					 myState.currentPage2 -= 1;
+					 document.getElementById("current_page1").value = myState.currentPage1;
+					 document.getElementById("current_page2").value = myState.currentPage2;
+					 render1(myState.currentPage1);
+					 myfunc();
+				 });
+				 $("#go_next").on('click', function(e) {
+					 e.preventDefault();
+					 if(myState.pdf2 == null || myState.currentPage1 == myState.count) return;
+					 myState.currentPage1 += 1;
+					 myState.currentPage2 += 1;
+					 document.getElementById("current_page1").value = myState.currentPage1;
+					 document.getElementById("current_page2").value = myState.currentPage2;
+					 render1(myState.currentPage1);
+					 myfunc();
+				 });
+				 $("#current_page1").on('keypress', function(e) {
+					 if(e.which == 13) {
+						 if(myState.pdf1 == null) return;
+						 // Get key code
+						 var code = (e.keyCode ? e.keyCode : e.which);
+						 // If key code matches that of the Enter key
+						 if(code == 13) {
+							 var desiredPage = document.getElementById('current_page1').valueAsNumber;
+							 if(desiredPage >= 1 && desiredPage <= myState.pdf1._pdfInfo.numPages) {
+								 myState.currentPage1 = desiredPage;
+								 document.getElementById("current_page1").value = desiredPage;
+								 render1(myState.currentPage1);
+								 myfunc();
+							 }
+						 }
+						 return false;
+					 }
+				 });
+				 $('#zoom_in1').on('click', function(e) {
+					 e.preventDefault();
+					 if(myState.pdf1 == null) return;
+					 myState.zoom1 += 0.5;
+					 render1(myState.currentPage1);
+				 });
+				 $('#zoom_out1').on('click', function(e) {
+					 e.preventDefault();
+					 if(myState.pdf1 == null) return;
+					 if(myState.zoom1 <= 0.5){
+						 myState.zoom1=0.5;
+						 alert("Maximum zoom out reached");
+					 }
+					 else{
+						 myState.zoom1 -= 0.5;
+						 render1(myState.currentPage1);
+					 }
+				 });
+				 $('#zoom_in2').on('click', function(e) {
+					 e.preventDefault();
+					 if(myState.pdf2 == null) return;
+					 myState.zoom2 += 0.5;
+					 render2(myState.currentPage2);
+				 });
+				 $('#zoom_out2').on('click', function(e) {
+					 e.preventDefault();
+					 if(myState.pdf2 == null) return;
+					if(myState.zoom2 <=0.5){
+					 myState.zoom2=0.5;
+					 alert("Maximum zoom out reached");
+					}else{
+					  myState.zoom2 -= 0.5;
+					 render2(myState.currentPage2);
+					}
+				 });
+				 $('#zoom_in3').on('click', function(e) {
+					 e.preventDefault();
+					 
+					 var myImg = document.getElementById("canvas");
+					 var currWidth = myImg.clientWidth;
+					 var currHeight = myImg.clientHeight;
+					 if(currWidth == 800) {
+						 alert("Maximum zoom-out level reached.");
+					 } else {
+						 myImg.style.width = (currWidth + 50) + "px";
+						 myImg.style.height = (currHeight + 50) + "px";
+					 }
+				 });
+				 $('#zoom_out3').on('click', function(e) {
+					 e.preventDefault();
+					
+					 var myImg = document.getElementById("canvas");
+					 var currWidth = myImg.clientWidth;
+					 var currHeight = myImg.clientHeight;
+					 if(currWidth == 50) {
+						 alert("Maximum zoom-out level reached.");
+					 } else {
+						 myImg.style.width = (currWidth - 50) + "px";
+						 myImg.style.height = (currHeight - 50) + "px";
+					 }
+				 });
+				 render1(myState.currentPage1);
+				 render2(myState.currentPage2);
+			 });
+			 $("#summary").on('click', function(e) {
+				 e.preventDefault();
+				 var c1 = document.getElementById("container1");
+				 c1.className="col-md-5";
+				 var c2 = document.getElementById("container2");
+				 c2.className="col-md-5";
+				 var c3 = document.getElementById("answer");
+				 c3.className="col-md-10";
+				 div1_pgno = document.getElementById("div1_pgno");
+				 div1_pgno.className="col-md-4";
+				 div2_pgno=document.getElementById("div2_pgno");
+				 div2_pgno.className="col-md-4";
+				 mynewfunc();
+		 
+			 });
+			 $("#download").on('click', function(e) {
+				 e.preventDefault();
+				 downloadclick();
+			 });
+			
+			 $("#closebtn").on('click', function(e) {
+				 e.preventDefault();
+				 this.parentElement.style.display='none';
+				 var c1 = document.getElementById("container1");
+				 c1.className="col-md-6";
+				 var c2 = document.getElementById("container2");
+				 c2.className="col-md-6";
+				 var c3 = document.getElementById("answer");
+				 c3.className="col-md-12";
+				 div1_pgno = document.getElementById("div1_pgno");
+				 div1_pgno.className="col-md-5";
+				  div2_pgno=document.getElementById("div2_pgno");
+				 div2_pgno.className="col-md-5";
+		 
+			 });
+			 setTimeout(() => {
+				 $('#canvas_container2').children().css({
+					 'opacity': 0.4
+				 });
+				 $('#spinner').show();
+				 $('#buttonload').show();
+				 $('#buttonload_res').show();
+			 }, 2000);
+			 $.ajax({
+				 type: "POST",
+				 url: "/loading",
+				 data: form_data,
+				 contentType: false,
+				 cache: false,
+				 processData: false,
+				 success: function(data) {
+					 console.log("Success!");
+					 console.log(data);
+					 res = data.split("*");
+					 var parent = document.getElementById("btns_panel");
+					 while(parent.firstChild) {
+						 parent.removeChild(parent.firstChild);
+					 }
+					 $("#current_page1").val('1');
+					 $('#canvas_container2').children().css({
+						 'opacity': 1
+					 });
+					 document.getElementById("current_page2").innerHTML = parseInt(res[2]);
+					 myState.currentPage2=parseInt(res[2]);
+					 render2(parseInt(res[2]));
+					 console.log("DONE");
+					 draw(res[0], res[3]);
+				 },
+				 complete: function() {
+					 $('#spinner').hide();
+					 $('#buttonload').hide();
+					 $('#buttonload_res').hide();
+				 }
+			 });
+		 }
+		 
+		 function render1(crr_page) {
+			 myState.pdf1.getPage(crr_page).then((page) => {
+				 console.log(page);
+				 var canvas = document.getElementById("pdf_render1er1");
+				 var ctx = canvas.getContext('2d');
+				 var viewport = page.getViewport(myState.zoom1);
+				 canvas.width = viewport.width;
+				 canvas.height = viewport.height;
+				 ctx.clearRect(0, 0, canvas.width, canvas.height);
+				 page.render({
+					 canvasContext: ctx,
+					 viewport: viewport
+				 });
+			 });
+		 }
+		 
+		 function render2(crr_page) {
+		 	
+			 myState.pdf2.getPage(crr_page).then((page) => {
+				 console.log(page);
+				 var canvas = document.getElementById("pdf_render1er2");
+				 var ctx = canvas.getContext('2d');
+				 var viewport = page.getViewport(myState.zoom2);
+				 canvas.width = viewport.width;
+				 canvas.height = viewport.height;
+				 ctx.clearRect(0, 0, canvas.width, canvas.height);
+				 page.render({
+					 canvasContext: ctx,
+					 viewport: viewport
+				 });
+			 });
+		 }
+		 
+		 function myfunc() {
+			 var hidden_value = document.getElementById("current_page1");
+			 hidden_value.value = myState.currentPage1;
+			 var form_data = new FormData(document.getElementById("upload-file"));
+			 for(var value of form_data.values()) {
+				 console.log(value);
+			 }
+			 $('#canvas_container2').children().css({
+				 'opacity': 0.4
+			 });
+			 $('#image-diff').children().css({
+				 'opacity': 0.4
+			 });
+			 $('#buttonload').show();
+			 $('#buttonload_res').show();
+			 $.ajax({
+				 type: "POST",
+				 url: "/page",
+				 data: form_data,
+				 contentType: false,
+				 cache: false,
+				 processData: false,
+				 success: function(data) {
+					 console.log("Success!");
+					 console.log(data);
+					 res = data.split("*");
+					 console.log(res[2]);
+					 var parent = document.getElementById("btns_panel");
+					 while(parent.firstChild) {
+						 parent.removeChild(parent.firstChild);
+					 }
+					 $('#buttonload').hide();
+					 $('#buttonload_res').hide();
+					 $('#canvas_container2').children().css({
+						 'opacity': 1
+					 });
+					 $('#image-diff').children().css({
+						 'opacity': 1
+					 });
+					 document.getElementById("current_page2").innerHTML = parseInt(res[2]);
+					 
+					 myState.currentPage2=parseInt(res[2]);
+					 render2(parseInt(res[2]));
+					 draw(res[0], res[3]);
+				 },
+				 complete: function() {
+					 $('#buttonload').hide();
+					 $('#buttonload_res').hide();
+				 }
+			 });
+		 }
+		 
+		 function mynewfunc() {
+			 var hidden_value = document.getElementById("current_page1");
+			 hidden_value.value = myState.currentPage1;
+			 var form_data = new FormData(document.getElementById("upload-file"));
+			 for(var value of form_data.values()) {
+				 console.log(value);
+			 }
+			 $.ajax({
+				 type: "POST",
+				 url: "/page2",
+				 data: form_data,
+				 contentType: false,
+				 cache: false,
+				 processData: false,
+				 success: function(data) {
+					 console.log("Success..............!");
+					 console.log(data);
+					 res1 = data.split("#");
+					 res = res1[0].split("*")
+					 console.log(res[2]);
+					 var elmtTable = document.getElementById("tableID");
+					 var tableRows = elmtTable.getElementsByTagName('tr');
+					 var rowCount = tableRows.length;
+					 for(var x = rowCount - 1; x > 0; x--) {
+						 
+						  elmtTable.deleteRow(x);
+					 }
+					 for(i = 0; i < res1.length; i++) {
+						 var table = document.getElementById("tableID");
+						 var rowCount = table.rows.length;
+						 var row = table.insertRow(rowCount);
+						 var cell1 = row.insertCell(0);
+						 var cell2 = row.insertCell(1);
+						 var cell3 = row.insertCell(2);
+						 newarray = res1[i].split("*")
+						 cell1.innerHTML = i + 1;
+						 cell2.innerHTML = newarray[2];
+						 
+						 if(newarray[1] == "Different") {
+							   
+		 
+		 cell3.innerHTML='<span style="color:red" onclick="change(this)"><i class="glyphicon glyphicon-eye-open"></i></span>';
+		 
+		 
+						 } else {
+			
+		 cell3.innerHTML='<span style="color:green" onclick="change(this)"><i class="glyphicon glyphicon-eye-open"></i></span>';
+		 
+						 }
+					 }
+					 $('#summ').show();
+				 },
+				 complete: function() {
+					 $('#spinner').hide();
+				 }
+			 });
+		 }
+		 
+		 function change(obj) {
+			 var index = obj.parentNode.parentNode.rowIndex;
+			 console.log(index)
+			 myState.currentPage1 = index;
+			 document.getElementById("current_page1").value = myState.currentPage1;
+			 document.getElementById("current_page2").value = myState.currentPage2;
+			 render1(myState.currentPage1);
+			 myfunc();
+		 }
+		 
+		 function acceptclick(element) {
+			 var hidden_value = document.getElementById("current_page1");
+			 hidden_value.value = myState.currentPage1;
+			 var form_data = new FormData(document.getElementById("upload-file"));
+			 for(var value of form_data.values()) {
+				 console.log(value);
+			 }
+			 $.ajax({
+				 type: "POST",
+				 url: "/modify",
+				 data: form_data,
+				 contentType: false,
+				 cache: false,
+				 processData: false,
+				 success: function(data) {
+					 res = data.split("*");
+					 var parent = document.getElementById("btns_panel");
+					 while(parent.firstChild) {
+						 parent.removeChild(parent.firstChild);
+					 }
+					 //alert("Succesfully modified");
+					 accepted();
+					 draw(res[0],res[3]);
+				 }
+			 });
+		 }
+		 function rejectclick(element) {
+			 var hidden_value = document.getElementById("current_page1");
+			 hidden_value.value = myState.currentPage1;
+			 var form_data = new FormData(document.getElementById("upload-file"));
+			 for(var value of form_data.values()) {
+				 console.log(value);
+			 }
+			 $.ajax({
+				 type: "POST",
+				 url: "/reject",
+				 data: form_data,
+				 contentType: false,
+				 cache: false,
+				 processData: false,
+				 success: function(data) {
+					 res = data.split("*");
+					 var parent = document.getElementById("btns_panel");
+					 while(parent.firstChild) {
+						 parent.removeChild(parent.firstChild);
+					 }
+					 //alert("Succesfully modified");
+					 rejected();
+					 draw(res[0],res[3]);
+				 }
+			 });
+		 }
+		 
+		 function draw(path, coord) {
+			 newrect = coord.split("+");
+			 var canvas = document.getElementById('canvas');
+			 var ctx = canvas.getContext('2d');
+			 var imageObj = new Image();
+			 elements = [];
+			
+			 imageObj.onload = function() {
+				 ctx.canvas.width = imageObj.width;
+				 ctx.canvas.height = imageObj.height;
+				 ctx.drawImage(imageObj, 0, 0);
+				 canvas.addEventListener('click', function(event) {
+					 
+					 var x = event.offsetX;
+					 y = event.offsetY;
+					 var rectcount = 0;
+					 for(var ju = 0; ju < elements.length; ju++) {
+						 element = elements[ju];
+						 rectcount = rectcount + 1;
+						 console.log(rectcount);
+						 if(y > element.top && y < element.top + element.height && x > element.left && x < element.left + element.width) {
+							 var button = document.createElement("input");
+							 var parent = document.getElementById("btns_panel");
+							 while(parent.firstChild) {
+								 parent.removeChild(parent.firstChild);
+							 }
+							 document.getElementById("rectnum").value = rectcount;
+							 for(i = 0; i < 2; i++) {
+								 var button = document.createElement("input");
+								 if(i == 0) {
+									 var icon = document.createElement("span");
+									 icon.id = "accept";
+									 icon.className = "glyphicon glyphicon-ok";
+									 icon.style.fontSize = "20px";
+									 icon.style.color = "green";
+									 icon.onclick = function() {
+										 
+										 if(element.flag == "true") {
+											 alreadyChanged();
+										 } else {
+											 
+											
+											 acceptclick(element);
+											 
+		 
+										 }
+									 }
+								 } else {
+									 var icon = document.createElement("span");
+									 icon.id = "reject";
+									 icon.className = "glyphicon glyphicon-remove";
+									 icon.style.fontSize = "20px";
+									 icon.style.color = "red";
+									 icon.onclick = function() {
+										 if(element.flag=="true") 
+											 alreadyChanged();
+										 else {
+										
+										   
+											 rejectclick(element);
+		 
+											 
+										 }
+									 }
+								 }
+								 var selectPanel = document.getElementById('btns_panel');
+								 selectPanel.appendChild(icon);
+							 }
+							 var el = document.getElementById('btns_panel');
+							 var l = event.pageX;
+							 var t = event.pageY;
+							 el.style.position = "absolute";
+							 el.style.left = l + 'px';
+							 el.style.top = t + 'px';
+							 break;
+						 }
+					 }
+				 }, false);
+				 var i = 0;
+				 while(i < newrect.length) {
+					 elements.push({
+						 colour: '#FF0000',
+						 width: parseInt(newrect[i + 2]),
+						 height: parseInt(newrect[i + 3]),
+						 top: parseInt(newrect[i + 1]),
+						 left: parseInt(newrect[i]),
+						 id: 1,
+						 flag:newrect[i+4]
+					 });
+					 i = i + 5;
+		 
+				 }
+				 elements.forEach(function(element) {
+					 if(element.flag == "true"){
+						 ctx.beginPath();
+					 ctx.strokeStyle = 'blue';
+					 ctx.rect(element.left, element.top, element.width, element.height);
+					 ctx.stroke();
+					 }else{
+						 ctx.beginPath();
+					 ctx.strokeStyle = 'red';
+					 ctx.rect(element.left, element.top, element.width, element.height);
+					 ctx.stroke();
+					 }
+				 });
+			 };
+			 imageObj.src = path;
+			 imageObj.id = "imageo";
+		 }
+		 
+		 function downloadclick() {
+			 var hidden_value = document.getElementById("current_page1");
+			 hidden_value.value = myState.currentPage1;
+			 var form_data = new FormData(document.getElementById("upload-file"));
+			 for(var value of form_data.values()) {
+				 console.log(value);
+			 }
+			 $.ajax({
+				 type: "POST",
+				 url: "/download1",
+				 data: form_data,
+				 contentType: false,
+				 cache: false,
+				 processData: false,
+				 success: function(data) {
+					 console.log("sucess.....................");
+					 console.log(data);
+						link = "/static/result_pdfs/"+data+".pdf"
+						
+						//console.log(link);
+						 var a = document.getElementById("download_link");
+						 // $("#download_link").attr("href", data);
+						a.href = link;
+						a.download = "modified_pdf.pdf";
+						document.getElementById("download_link").click();
+						// var arrrayBuffer = base64ToArrayBuffer(data); //data is the base64 encoded string
+						// console.log(arrrayBuffer);
+      //                       function base64ToArrayBuffer(base64) {
+      //                           var binaryString = window.atob(base64);
+      //                           var binaryLen = binaryString.length;
+      //                           var bytes = new Uint8Array(binaryLen);
+      //                           for (var i = 0; i < binaryLen; i++) {
+      //                               var ascii = binaryString.charCodeAt(i);
+      //                               bytes[i] = ascii;
+      //                           }
+      //                           return bytes;
+      //                       }
+      //                       var blob = new Blob([arrrayBuffer], {type: "application/pdf"});
+      //                       var link = window.URL.createObjectURL(blob);
+      //                       window.open(link,'', 'height=650,width=840');
+						
+					   
+				 }
+			 });
+		 }
+		 
+		 function accepted() {
+			 var x = document.getElementById("accepted");
+			 x.className = "show";
+			 setTimeout(function() {
+				 x.className = x.className.replace("show", "");
+			 }, 3000);
+		 }
+		 function rejected() {
+			 var x = document.getElementById("rejected");
+			 x.className = "show";
+			 setTimeout(function() {
+				 x.className = x.className.replace("show", "");
+			 }, 3000);
+		 }
+		 
+		 function alreadyChanged() {
+			 var x = document.getElementById("alreadyChanged");
+			 x.className = "show";
+			 setTimeout(function() {
+				 x.className = x.className.replace("show", "");
+			 }, 3000);
+		 }
+		 
+				
+	  </script>
+   </head>
+   <body vocab="https://schema.org/" typeof="WebPage">
+	  <div id="main1">
+	  <main class="container-fluid">
+		 <form id="upload-file" method="post" enctype="multipart/form-data">
+			<input type="hidden" name="num_of_pages" id="num_of_pages" value="">
+			<ul>
+			   <li>
+				  <a>Compare two PDF's</a>
+			   </li>
+			   <li style="float:right">
+				  <a >
+				  <button type="button" id="summary" class="d_btn">Summary</button>
+				  </a>
+			   </li>
+			   <li style="float:right">
+				  <a id = "download_link" >
+				  <button type="button" id="download" class="d_btn" >Download</button>
+				  </a>
+			   </li>
+			</ul>
+			</br>
+			<div id="summ" style="float: right; position: absolute; display: none; overflow: auto;z-index: 1234;right: 13px;top: 55px;" class="col-md-2">
+			   <span class="closebtn" id="closebtn">&times;</span>
+			   <table class="table table-bordered" id="tableID" >
+				  <thead style="text-align: center;">
+					 <th style="width: 2px;">File1</th>
+					 <th style="width: 2px;">File2</th>
+					 <th style="width: 2px;">View</th>
+				  </thead>
+				  <tbody id='table-body' style="background-color: whitesmoke;"></tbody>
+			   </table>
+			</div>
+			<div class="row">
+			   <div class="col-md-5" id= "div1_pgno">
+				  <div class="col-md-2"></div>
+				  <div class="col-md-10">
+					 <div id="navigation_controls">
+						<input id="current_page1" name="page_value1" value="0" type="number" /> &nbsp; of &nbsp; 
+						<b id='first_numpages'>0 </b>&nbsp;&nbsp;&nbsp;&nbsp;
+						<button id="zoom_in1">+</button>
+						<button id="zoom_out1">-</button>
+					 </div>
+				  </div>
+			   </div>
+			   <div class="col-md-2">
+				  <div class="col-md-1"></div>
+				  <div class="col-md-11" style="text-align: center;">
+					 &nbsp;&nbsp; 
+					 <span id="go_previous" class="glyphicon glyphicon-menu-left" style="font-size: 25px"></span>
+					 <span id="go_next" class="glyphicon glyphicon-menu-right" style="font-size: 25px"></span>
+				  </div>
+			   </div>
+			   <div class="col-md-5" id="div2_pgno">
+				  <div id="navigation_controls">
+					 <b id="current_page2" name="page_value2">0</b> of &nbsp; 
+					 <b id='second_numpages'>0 </b>&nbsp;&nbsp;&nbsp;&nbsp;
+					 <button id="zoom_in2">+</button>
+					 <button id="zoom_out2">-</button>
+					 <input id="rectnum" name="rectnum" type="hidden" style="border: 0px;
+						background: transparent;" />
+				  </div>
+			   </div>
+			</div>
+			<div class="row">
+			   <div class="col-md-6" id ="container1">
+				  <div id="dropzone1" class="small-drop-zone">
+					 <div id="canvas_container1">
+						<canvas id="pdf_render1er1"></canvas>
+					 </div>
+				  </div>
+				  <input type="file" name="dropzone1file" accept=".pdf" id="dropzone1file" onchange="loadFile1(event)" />
+			   </div>
+			   <div class="col-md-6" id = "container2">
+				  <div id="dropzone2" class="small-drop-zone">
+					 <div id="canvas_container2">
+						<canvas id="pdf_render1er2"></canvas>
+						<button class="buttonload" id="buttonload" style="display: none;">
+						<i class="fa fa-spinner fa-spin"></i>Loading... 
+						</button>
+					 </div>
+				  </div>
+				  <input type="file" name="dropzone2file" accept=".pdf" id="dropzone2file" onchange="loadFile2(event)" />
+			   </div>
+			</div>
+		 </form>
+		 <div class="row">
+			<div class="col-md-3"></div>
+			<div class="col-md-6">
+			   <div id="navigation_controls"> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;
+				  <button id="zoom_in3">+</button>
+				  <button id="zoom_out3">-</button>
+			   </div>
+			   <div class="col-md-3"></div>
+			</div>
+		 </div>
+		 <div class="col-md-12" id ="answer">
+			<div id="image-diff" class="small-drop-zone">
+			   <canvas id="canvas"></canvas>
+			   <div id="spinner" class="spinner" style="display:none; "></div>
+			   <button class="buttonload_res" id="buttonload_res" style="display: none;">
+			   <i class="fa fa-spinner fa-spin"></i>Loading... 
+			   </button>
+			</div>
+		 </div>
+		 <div id="btns_panel"></div>
+		 <div id="accepted" class="snackbar">Change Accepted...</div>
+		 <div id="rejected" class="snackbar">Change Rejected...</div>
+		 <div id="alreadyChanged" class="snackbar">Already Changed...</div>
+	  </main>
+   </body>
+</html>

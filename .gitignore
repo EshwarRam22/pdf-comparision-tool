@@ -1,0 +1,37 @@
+# Virtual environment
+env/
+env_backup/
+
+# Python cache files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+
+# Flask/Runtime instance folders
+instance/
+.webassets-cache
+
+# OS-generated files
+.DS_Store
+.DS_Store?
+ehthumbs.db
+Icon?
+Thumbs.db
+
+# Ignore runtime-generated static files but keep the directories
+static/pdfs/*
+!static/pdfs/.gitkeep
+
+static/img/extracted/*
+!static/img/extracted/.gitkeep
+
+static/modified/*
+!static/modified/.gitkeep
+
+static/result/*
+!static/result/.gitkeep
+
+static/result_pdfs/*
+!static/result_pdfs/.gitkeep
